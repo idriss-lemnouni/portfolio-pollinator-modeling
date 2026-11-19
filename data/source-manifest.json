@@ -1,0 +1,14 @@
+{
+  "id": "AGRI-06",
+  "source": "https://data-package.ceh.ac.uk/data/699f2172-88c1-44b7-a8f5-a22296a9e2cb.zip",
+  "file": "fit-count.zip",
+  "bytes": 525846,
+  "sha256": "0058ba98a43b8e1b46475992453e31fb4c91f3dba817a3faae73967022c6ef2d",
+  "members_or_columns": [
+    "readme.html",
+    "ro-crate-metadata.json",
+    "supporting-documents/ukpoms_fitcountdata_2017-2022_metadata.docx",
+    "data/ukpoms_1kmfitcountdata_2017-2022.csv",
+    "data/ukpoms_publicfitcountdata_2017-2022.csv"
+  ]
+}

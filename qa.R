@@ -1,0 +1,18 @@
+source("study.R")
+point <- osgb("TL4505")
+stopifnot(point$x == 545.5, point$y == 205.5)
+stopifnot(auc(c(0, 1, 0, 1), c(.1, .8, .3, .9)) == 1)
+stopifnot(auc(c(0, 1, 0, 1), rep(.5, 4)) == .5)
+same <- assign_folds(c("A", "B", "A", "C", "D", "E"))
+stopifnot(same[1] == same[3], length(unique(same)) == 5)
+centers <- data.frame(x = c(0, 24), y = c(0, 0))
+stopifnot(identical(within_buffer(centers, data.frame(x = 3, y = 0)), c(TRUE, FALSE)))
+cat("Spatial grouping, OSGB conversion, AUC and buffers passed.\n")
+application <- source("app.R")$value
+testServer(application, {
+  session$setInputs(value = "observed", count = 1)
+  stopifnot(nrow(visible_blocks()) == nrow(blocks))
+  session$setInputs(value = "prediction", count = max(blocks$n))
+  stopifnot(nrow(visible_blocks()) >= 1L, nrow(visible_blocks()) < nrow(blocks))
+})
+cat("Shiny spatial support selector passed.\n")
